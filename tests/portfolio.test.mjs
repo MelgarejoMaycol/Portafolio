@@ -88,13 +88,13 @@ test('Sobre mí conserva acceso al CV y presenta un diseño de dos columnas', ()
   assert.ok(css.includes('@media (max-width: 991px)'))
 })
 
-test('los proyectos principales destacan React y Cifrya tiene imagen actualizada', () => {
+test('TrackFile encabeza los proyectos principales y Cifrya conserva su imagen', () => {
   const catalogo = readFileSync(resolve(process.cwd(), 'src/data/proyectos.js'), 'utf8')
   const start = catalogo.indexOf('export const proyectosPrincipales = [')
   const end = catalogo.indexOf('export const otrosProyectos = [')
   const principal = catalogo.slice(start, end)
+  assert.ok(principal.indexOf("id: 'trackfile'") < principal.indexOf("id: 'cifrya'"))
   assert.ok(principal.indexOf("id: 'cifrya'") < principal.indexOf("id: 'recetas-ts'"))
-  assert.ok(principal.indexOf("id: 'recetas-ts'") < principal.indexOf("id: 'trackfile'"))
   assert.equal(principal.match(/\bid: '/g)?.length, 3)
   assert.ok(statSync(resolve(process.cwd(), 'public/cifrya-dashboard.webp')).size > 15_000)
 })
@@ -214,7 +214,7 @@ test('el catálogo asigna especialidades reales a los proyectos destacados y sec
     .map((m) => [m[1], m[2]])
   const tiposSecundarios = [...secundarios.matchAll(/id: (\d+),[\s\S]*?categorias: \['(\w+)'\]/g)]
     .map((m) => [Number(m[1]), m[2]])
-  assert.deepEqual(tiposPrincipales, [['cifrya', 'fullstack'], ['recetas-ts', 'frontend'], ['trackfile', 'fullstack']])
+  assert.deepEqual(tiposPrincipales, [['trackfile', 'fullstack'], ['cifrya', 'fullstack'], ['recetas-ts', 'frontend']])
   assert.deepEqual(tiposSecundarios, [[1, 'fullstack'], [2, 'frontend'], [3, 'frontend'], [4, 'frontend'], [6, 'frontend']])
 })
 
@@ -275,4 +275,22 @@ test('el monitor usa Accept HTML para rutas SPA de Vercel y evita falsos 404', (
   assert.ok(monitor.includes("Accept: kind === 'html'"))
   assert.ok(monitor.includes('text/html,application/xhtml+xml'))
   assert.ok(monitor.includes('https://cifrya.com/demo'))
+})
+
+test('Experiencia presenta TrackFile como desarrollo para la empresa y permite consultar su evidencia', () => {
+  const app = readFileSync(resolve('src/components/Portafolio.jsx'), 'utf8')
+  const nav = readFileSync(resolve('src/components/Encabezado.jsx'), 'utf8')
+  const experiencia = readFileSync(resolve('src/components/Experiencia.jsx'), 'utf8')
+  const casos = readFileSync(resolve('src/components/CasoTecnico.jsx'), 'utf8')
+  const ficha = readFileSync(resolve('docs/TRACKFILE_CASO_TECNICO.md'), 'utf8')
+  assert.ok(app.indexOf('<Experiencia />') > app.indexOf('<Inicio'))
+  assert.ok(app.indexOf('<Experiencia />') < app.indexOf('<Proyectos />'))
+  assert.ok(nav.includes('href="#experiencia"'))
+  assert.ok(experiencia.includes("Transportes O'Clock S.A.S."))
+  assert.ok(experiencia.includes('href="#caso-trackfile"'))
+  assert.ok(experiencia.includes('https://trackfile.vercel.app/'))
+  assert.ok(casos.includes("Transportes O'Clock S.A.S."))
+  assert.ok(ficha.includes("Transportes O'Clock S.A.S."))
+  assert.doesNotMatch(casos.slice(casos.indexOf('  trackfile:')), /proyecto (?:de grado|académico)/i)
+  assert.doesNotMatch(ficha, /proyecto (?:de grado|académico)/i)
 })

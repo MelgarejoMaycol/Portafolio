@@ -13,6 +13,7 @@ const sizes = [
   { name: 'movil-360', width: 360, height: 800 },
   { name: 'movil-390', width: 390, height: 844 },
   { name: 'tablet-768', width: 768, height: 1024 },
+  { name: 'tablet-1024', width: 1024, height: 768 },
   { name: 'escritorio-1440', width: 1440, height: 900 },
   { name: 'movil-horizontal', width: 844, height: 390 }
 ]
@@ -87,7 +88,7 @@ for (const size of sizes) {
     )
     assert.deepEqual(hashes, [], 'Enlaces internos sin destino')
 
-    if (size.width < 992) {
+    if (size.width < 1200) {
       await page.locator('.navbar-toggler').click()
       await page.locator('#navbarNav').waitFor({ state: 'visible', timeout: 5000 })
       await page.locator('#navbarNav a[href="#proyectos"]').click()
@@ -122,12 +123,25 @@ for (const size of sizes) {
     await page.keyboard.press('Escape')
     await page.locator('.image-preview-dialog').waitFor({ state: 'hidden' })
 
-    await page.locator('.project-card').first().locator('.project-case-cta').click()
-    await page.getByRole('dialog', { name: /Cifrya: cuentas/ }).waitFor({ state: 'visible' })
+    await page.locator('#caso-trackfile .project-case-cta').click()
+    await page.getByRole('dialog', { name: /TrackFile: documentos/ }).waitFor({ state: 'visible' })
     await page.screenshot({ path: resolve(folder, size.name + '-caso.png'), animations: 'disabled' })
     await page.keyboard.press('Escape')
     await page.locator('.project-case-dialog').waitFor({ state: 'hidden' })
     logs.push('Visores de imagen y caso técnico abren y cierran con Escape')
+    
+    const experiencia = page.locator('#experiencia')
+    await experiencia.scrollIntoViewIfNeeded()
+    assert.ok((await experiencia.innerText()).includes("Transportes O'Clock S.A.S."))
+    await experiencia.screenshot({ path: resolve(folder, size.name + '-experiencia.png'), animations: 'disabled' })
+    await noHorizontalOverflow(page, size.name + ' experiencia')
+    for (let i = 0; i < 2; i++) {
+      await experiencia.locator('a[href="#caso-trackfile"]').click()
+      await page.getByRole('dialog', { name: /TrackFile: documentos/ }).waitFor({ state: 'visible' })
+      await page.keyboard.press('Escape')
+      await page.locator('.project-case-dialog').waitFor({ state: 'hidden' })
+    }
+    logs.push('Experiencia visible y caso técnico enlazado abre dos veces')
 
     await page.locator('.proyectos-filtro').filter({ hasText: 'Frontend' }).click()
     assert.ok(await page.locator('.proyectos-destacados .project-card').count() >= 1)

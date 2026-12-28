@@ -3,6 +3,7 @@ import Encabezado from './Encabezado'
 import Inicio from './Inicio'
 import SobreMi from './SobreMi'
 import Proyectos from './Proyectos'
+import Experiencia from './Experiencia'
 import Herramientas from './Herramientas'
 import Certificaciones from './Certificaciones'
 import Contacto from './Contacto'
@@ -17,6 +18,7 @@ export default function Portafolio() {
     <>
       <Encabezado onOpenCV={abrirCV} />
       <Inicio onOpenCV={abrirCV} />
+      <Experiencia />
       <Proyectos />
       <SobreMi onOpenCV={abrirCV} />
       <Herramientas />

@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   browser-qa:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Descargar código
@@ -75,7 +75,7 @@ jobs:
     name: Validación real del sitio publicado
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: browser-qa
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
       - name: Descargar código publicado

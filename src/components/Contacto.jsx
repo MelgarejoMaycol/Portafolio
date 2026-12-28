@@ -90,7 +90,7 @@ export default function Contacto({ onOpenCV }) {
         <div className="text-center mb-5">
           <h2 className="section-title text-white mb-3">¡Contáctame!</h2>
           <p className="text-primary" style={{ fontSize: '1rem', maxWidth: '600px', margin: '0 auto' }}>
-            Estoy disponible para oportunidades Frontend Junior con React y TypeScript, especialmente remotas. Puedes escribirme sobre una vacante o un proyecto.
+            Estoy disponible para oportunidades Frontend y Full Stack, especialmente remotas. Puedes escribirme sobre una vacante o un proyecto.
           </p>
         </div>
 

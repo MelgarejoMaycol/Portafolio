@@ -11,7 +11,12 @@ export default function Proyectos() {
   const [capturaActiva, setCapturaActiva] = useState(null)
   const visorRef = useRef(null)
   const [filtroActivo, setFiltroActivo] = useState('todos')
-  const cerrarCaso = useCallback(() => setProyectoActivo(null), [])
+  const cerrarCaso = useCallback(() => {
+    setProyectoActivo(null)
+    if (casosDisponibles.has(window.location.hash.replace('#caso-', ''))) {
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search)
+    }
+  }, [])
   const cerrarCaptura = useCallback(() => setCapturaActiva(null), [])
   const proyectosVisibles = useMemo(
     () => filtrarProyectos(proyectosPrincipales, filtroActivo),
