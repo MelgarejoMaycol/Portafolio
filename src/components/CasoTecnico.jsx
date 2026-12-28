@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 
 const casos = {
   cifrya: {
-    numero: '01',
+    numero: '02',
     tipo: 'Proyecto personal',
     titulo: 'Cifrya: cuentas y saldos que se mantienen al día',
     introduccion: 'Desarrollo esta aplicación para organizar cuentas, movimientos y presupuestos en un mismo lugar. Mi trabajo incluye el frontend y los servicios que lo alimentan.',
@@ -25,7 +25,7 @@ const casos = {
     ]
   },
   'recetas-ts': {
-    numero: '02',
+    numero: '03',
     tipo: 'Proyecto personal · Código público',
     titulo: 'Recetas TS: búsqueda, presentación y pruebas',
     introduccion: 'Construí esta aplicación para practicar una interfaz React conectada a datos externos y dejar el código disponible para revisión.',
@@ -48,23 +48,23 @@ const casos = {
     ]
   },
   trackfile: {
-    numero: '03',
-    tipo: 'Proyecto de grado en equipo',
+    numero: '01',
+    tipo: "Desarrollo para Transportes O'Clock S.A.S.",
     titulo: 'TrackFile: documentos y vehículos en una sola aplicación',
-    introduccion: 'Junto con mi compañera definimos las funciones y los roles que necesitaba el sistema para organizar procesos documentales de transporte.',
+    introduccion: 'TrackFile es una aplicación desarrollada para Transportes O\'Clock S.A.S. con el objetivo de organizar la gestión documental y los procesos administrativos y operativos del transporte.',
     puntos: [
       { titulo: 'El problema', texto: 'Documentos, vehículos, mantenimientos y usuarios necesitaban consultarse desde un mismo lugar, según el rol de cada persona.' },
       { titulo: 'Mi aporte', texto: 'Diseñé y documenté la base de datos PostgreSQL y programé el frontend en Flutter/Dart. También realicé pruebas y preparé la aplicación web y su APK de Android.' },
-      { titulo: 'Cómo trabajamos', texto: 'Revisamos requisitos y diseños entre los dos. Yo lideré el frontend y mi compañera desarrolló principalmente el backend Spring Boot y su despliegue.' },
-      { titulo: 'Dónde verlo', texto: 'La aplicación web y la ficha pública muestran el alcance del proyecto. No publico documentación privada ni afirmo uso empresarial que no haya verificado.' }
+      { titulo: 'Cómo trabajamos', texto: 'Colaboré en el análisis de requisitos y los diseños. Lideré el frontend y el diseño de datos; el backend Spring Boot fue liderado por mi compañera.' },
+      { titulo: 'Dónde verlo', texto: 'La aplicación web y la ficha pública muestran su alcance funcional y técnico sin exponer información privada.' }
     ],
     evidencia: {
-      titulo: 'Interfaz desarrollada en equipo',
+      titulo: 'Interfaz y arquitectura de TrackFile',
       detalle: 'El frontend Flutter permite consultar registros y gestionar documentos según los roles del sistema. Diseñé la base de datos y programé el cliente; el servidor Spring Boot fue desarrollado principalmente por mi compañera.',
       enlace: 'https://github.com/MelgarejoMaycol/TRACKFILE',
       textoEnlace: 'Ver frontend en GitHub'
     },
-    aclaracion: 'Es un proyecto académico colaborativo, no una experiencia laboral contratada como desarrollador.',
+    aclaracion: 'El alcance documentado corresponde al desarrollo de la solución; no se atribuyen resultados comerciales ni métricas de uso sin datos verificados.',
     enlaces: [
       { texto: 'Abrir aplicación', url: 'https://trackfile.vercel.app/', principal: true },
       { texto: 'Leer ficha pública', url: 'https://github.com/MelgarejoMaycol/Portafolio/blob/main/docs/TRACKFILE_CASO_TECNICO.md' }

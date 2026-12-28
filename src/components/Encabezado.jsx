@@ -10,7 +10,7 @@ export default function Encabezado({ onOpenCV }) {
       // Solo actualizar si el usuario no acaba de hacer click en un botón
       if (isUserClickRef.current) return
 
-      const sections = ['inicio', 'proyectos', 'sobre', 'herramientas', 'contacto', 'certificaciones']
+      const sections = ['inicio', 'experiencia', 'proyectos', 'sobre', 'herramientas', 'contacto', 'certificaciones']
       let current = 'inicio'
 
       for (const section of sections) {
@@ -113,6 +113,9 @@ export default function Encabezado({ onOpenCV }) {
           <ul className="navbar-nav d-flex flex-column flex-lg-row gap-3 m-0 w-100 justify-content-center">
             <li className="nav-item text-center text-lg-start">
               <a className={`nav-link ${activeSection === 'inicio' ? 'active' : ''}`} href="#inicio" onClick={(e) => handleNavLinkClick(e, 'inicio')}>Inicio</a>
+            </li>
+            <li className="nav-item text-center text-lg-start">
+              <a className={`nav-link ${activeSection === 'experiencia' ? 'active' : ''}`} href="#experiencia" onClick={(e) => handleNavLinkClick(e, 'experiencia')}>Experiencia</a>
             </li>
             <li className="nav-item text-center text-lg-start">
               <a className={`nav-link ${activeSection === 'proyectos' ? 'active' : ''}`} href="#proyectos" onClick={(e) => handleNavLinkClick(e, 'proyectos')}>Proyectos</a>

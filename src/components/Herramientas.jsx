@@ -48,7 +48,7 @@ export default function Herramientas() {
           </div>
           <aside className="habilidades-complementarias">
             <h3>También he utilizado</h3>
-            <p>En Cifrya, TrackFile y proyectos académicos.</p>
+            <p>En soluciones como Cifrya y TrackFile, y en otros proyectos.</p>
             <div className="habilidades-etiquetas">
               {complementarias.map((item) => (
                 <div

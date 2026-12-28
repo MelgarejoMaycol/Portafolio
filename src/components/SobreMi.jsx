@@ -12,7 +12,7 @@ const fortalezas = [
   {
     icono: 'fa-solid fa-code-branch',
     titulo: 'Integración y calidad',
-    descripcion: 'Integración REST, Git y pruebas en proyectos propios.'
+    descripcion: 'Integración REST, Git y pruebas en aplicaciones propias y colaborativas.'
   }
 ]
 
@@ -28,14 +28,13 @@ export default function SobreMi({ onOpenCV }) {
               Me gusta construir interfaces que funcionen bien y sean fáciles de usar.
             </h3>
             <p className="sobre-lead">
-              Soy <strong>desarrollador Frontend junior</strong> y terminé los estudios de Tecnología
-              en Desarrollo de Sistemas Informáticos en las Unidades Tecnológicas de Santander.
+              Soy <strong>tecnólogo en Desarrollo de Sistemas Informáticos y desarrollador de software</strong>,
+              con enfoque en Frontend y desarrollo Full Stack.
             </p>
             <p className="sobre-secondary">
-              Trabajo principalmente con React y TypeScript. En Cifrya construyo las pantallas
-              de cuentas, movimientos y presupuestos, y las conecto con una API que también desarrollo.
-              En Recetas TS puedes revisar mi código y las pruebas automatizadas. También he
-              desarrollado servicios Backend con Node.js y PostgreSQL.
+              He participado en el desarrollo de TrackFile para Transportes O'Clock S.A.S., liderando el frontend
+              con Flutter, el diseño de datos y las pruebas. En Cifrya desarrollo interfaces con React y TypeScript
+              y servicios con Node.js y PostgreSQL. Mi enfoque es construir soluciones claras, funcionales y mantenibles.
             </p>
             <div className="sobre-tags" aria-label="Tecnologías principales">
               {['React', 'TypeScript', 'JavaScript', 'HTML / CSS', 'UI responsiva'].map((tag) => (
