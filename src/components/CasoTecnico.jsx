@@ -89,7 +89,7 @@ export default function CasoTecnico({ proyectoId, onClose }) {
       }
       if (event.key !== 'Tab' || !panelRef.current) return
 
-      const focusable = [...panelRef.current.querySelectorAll('button:not([disabled]), a[href]')]
+      const focusable = [...panelRef.current.querySelectorAll('button:not([disabled]), a[href], [tabindex="0"]')]
       if (!focusable.length) return
       if (event.shiftKey && (document.activeElement === focusable[0] || document.activeElement === panelRef.current)) {
         event.preventDefault()
@@ -134,7 +134,7 @@ export default function CasoTecnico({ proyectoId, onClose }) {
             <i className="fa-solid fa-xmark" aria-hidden="true"></i>
           </button>
         </header>
-        <div className="project-case-body">
+        <div className="project-case-body" role="region" aria-label="Contenido del caso técnico" tabIndex={0}>
           <p id="project-case-intro" className="project-case-intro">{caso.introduccion}</p>
           <div className="project-case-points">
             {caso.puntos.map((punto, index) => (
