@@ -15,7 +15,7 @@ El nivel de experiencia varía entre herramientas. Las competencias se respaldan
 
 ## Experiencia y proyectos destacados
 
-1. **TrackFile** — aplicación desarrollada para Transportes O'Clock S.A.S. Lideré el [frontend Flutter](https://github.com/MelgarejoMaycol/TRACKFILE), diseñé/documenté PostgreSQL, realicé pruebas y participé en el despliegue web/Android. Mi compañera lideró la [API Spring Boot](https://github.com/MelgarejoMaycol/BackTrackfile).
+1. **TrackFile** — aplicación desarrollada para Transportes O'Clock S.A.S. Lideré el frontend Flutter, diseñé/documenté PostgreSQL, realicé pruebas y participé en el despliegue web/Android. Mi compañera lideró la API Spring Boot. La evidencia pública se limita a la aplicación y su ficha técnica.
 2. **Cifrya** — plataforma Full Stack de finanzas personales de desarrollo propio con [demo pública](https://cifrya.com/demo). Código privado.
 3. **Recetas TS** — aplicación React/TypeScript con [demo](https://recetas-ts.vercel.app/) y [código público y pruebas/CI](https://github.com/MelgarejoMaycol/Recetas-TS).
 

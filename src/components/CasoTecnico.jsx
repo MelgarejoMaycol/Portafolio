@@ -60,9 +60,7 @@ const casos = {
     ],
     evidencia: {
       titulo: 'Interfaz y arquitectura de TrackFile',
-      detalle: 'El frontend Flutter permite consultar registros y gestionar documentos según los roles del sistema. Diseñé la base de datos y programé el cliente; el servidor Spring Boot fue desarrollado principalmente por mi compañera.',
-      enlace: 'https://github.com/MelgarejoMaycol/TRACKFILE',
-      textoEnlace: 'Ver frontend en GitHub'
+      detalle: 'El frontend Flutter permite consultar registros y gestionar documentos según los roles del sistema. Diseñé la base de datos y programé el cliente; el servidor Spring Boot fue desarrollado principalmente por mi compañera.'
     },
     aclaracion: 'El alcance documentado corresponde al desarrollo de la solución; no se atribuyen resultados comerciales ni métricas de uso sin datos verificados.',
     enlaces: [
@@ -153,10 +151,12 @@ export default function CasoTecnico({ proyectoId, onClose }) {
                 <h3>{caso.evidencia.titulo}</h3>
                 <p>{caso.evidencia.detalle}</p>
               </div>
-              <a href={caso.evidencia.enlace} target="_blank" rel="noopener noreferrer">
-                {caso.evidencia.textoEnlace}
-                <i className="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
-              </a>
+              {caso.evidencia.enlace && (
+                <a href={caso.evidencia.enlace} target="_blank" rel="noopener noreferrer">
+                  {caso.evidencia.textoEnlace}
+                  <i className="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                </a>
+              )}
             </div>
           )}
           <p className="project-case-disclaimer">{caso.aclaracion}</p>
