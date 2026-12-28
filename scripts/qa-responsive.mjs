@@ -104,6 +104,8 @@ for (const size of sizes) {
 
     const cards = page.locator('.proyectos-destacados .project-card')
     assert.equal(await cards.count(), 3, 'Deben mostrarse tres proyectos en Todos')
+    assert.equal(await page.locator('#caso-trackfile .project-code-link').count(), 0, 'TrackFile no debe mostrar enlace al código')
+    assert.equal(await page.locator('#caso-recetas-ts .project-code-link').count(), 1, 'Recetas TS mantiene el enlace al código')
     for (const image of await page.locator('.project-card-media img, .backend-feature-preview img').all()) {
       await image.scrollIntoViewIfNeeded()
       await image.evaluate(img => new Promise((resolve, reject) => {
@@ -125,6 +127,7 @@ for (const size of sizes) {
 
     await page.locator('#caso-trackfile .project-case-cta').click()
     await page.getByRole('dialog', { name: /TrackFile: documentos/ }).waitFor({ state: 'visible' })
+    assert.equal(await page.locator('.project-case-dialog a[href*="github.com/MelgarejoMaycol/TRACKFILE"], .project-case-dialog a[href*="github.com/MelgarejoMaycol/BackTrackfile"]').count(), 0, 'El caso técnico no debe enlazar los repositorios')
     await page.screenshot({ path: resolve(folder, size.name + '-caso.png'), animations: 'disabled' })
     await page.keyboard.press('Escape')
     await page.locator('.project-case-dialog').waitFor({ state: 'hidden' })

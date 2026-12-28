@@ -115,7 +115,7 @@ test('Inicio presenta un mensaje breve y mantiene las tres llamadas a la acción
   assert.ok(inicio.includes('Ver proyectos') && inicio.includes('Ver CV') && inicio.includes('Contactar'))
 })
 
-test('las tres tarjetas tienen exactamente dos enlaces externos más su caso de estudio', () => {
+test('las tarjetas ofrecen enlaces externos según la disponibilidad de código y su caso técnico', () => {
   const proyectos = readFileSync(resolve(process.cwd(), 'src/components/Proyectos.jsx'), 'utf8')
   const catalogo = readFileSync(resolve(process.cwd(), 'src/data/proyectos.js'), 'utf8')
   assert.ok(proyectos.includes('project-primary-actions'))
@@ -177,7 +177,8 @@ test('los casos incluyen evidencia técnica enlazada', () => {
   assert.equal((casos.match(/evidencia: \{/g) || []).length, 3)
   assert.ok(casos.includes('project-case-evidence'))
   assert.ok(casos.includes('Recetas-TS/actions/workflows/ci.yml'))
-  assert.ok(casos.includes('MelgarejoMaycol/TRACKFILE'))
+  assert.ok(casos.includes('TRACKFILE_CASO_TECNICO.md'))
+  assert.ok(casos.includes('caso.evidencia.enlace &&'))
 })
 
 test('el formulario limita campos y ofrece alternativa de contacto', () => {
@@ -293,4 +294,17 @@ test('Experiencia presenta TrackFile como desarrollo para la empresa y permite c
   assert.ok(ficha.includes("Transportes O'Clock S.A.S."))
   assert.doesNotMatch(casos.slice(casos.indexOf('  trackfile:')), /proyecto (?:de grado|académico)/i)
   assert.doesNotMatch(ficha, /proyecto (?:de grado|académico)/i)
+})
+
+test('TrackFile no ofrece acceso al repositorio desde el portafolio ni desde la documentación', () => {
+  const catalogo = readFileSync(resolve('src/data/proyectos.js'), 'utf8')
+  const casos = readFileSync(resolve('src/components/CasoTecnico.jsx'), 'utf8')
+  const readme = readFileSync(resolve('README.md'), 'utf8')
+  const ficha = readFileSync(resolve('docs/TRACKFILE_CASO_TECNICO.md'), 'utf8')
+  const trackfile = catalogo.slice(catalogo.indexOf("id: 'trackfile'"), catalogo.indexOf("id: 'cifrya'"))
+  assert.ok(!trackfile.includes('linkCodigo'))
+  for (const contenido of [catalogo, casos, readme, ficha]) {
+    assert.doesNotMatch(contenido, /github\.com\/MelgarejoMaycol\/(?:trackfile|backtrackfile)\b/i)
+  }
+  assert.ok(catalogo.includes("linkCodigo: 'https://github.com/MelgarejoMaycol/Recetas-TS'"))
 })

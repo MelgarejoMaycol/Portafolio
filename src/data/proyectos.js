@@ -21,7 +21,6 @@ export const proyectosPrincipales = [
     linkPagina: 'https://trackfile.vercel.app/',
     linkCaseStudy: '#caso-trackfile',
     linkDetalles: 'https://github.com/MelgarejoMaycol/Portafolio/blob/main/docs/TRACKFILE_CASO_TECNICO.md',
-    linkCodigo: 'https://github.com/MelgarejoMaycol/TRACKFILE',
     detalleLabel: 'Ficha técnica',
     etiqueta: 'Desarrollo para empresa'
   },

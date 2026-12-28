@@ -60,9 +60,7 @@ const casos = {
     ],
     evidencia: {
       titulo: 'Interfaz y arquitectura de TrackFile',
-      detalle: 'El frontend Flutter permite consultar registros y gestionar documentos según los roles del sistema. Diseñé la base de datos y programé el cliente; el servidor Spring Boot fue desarrollado principalmente por mi compañera.',
-      enlace: 'https://github.com/MelgarejoMaycol/TRACKFILE',
-      textoEnlace: 'Ver frontend en GitHub'
+      detalle: 'El frontend Flutter permite consultar registros y gestionar documentos según los roles del sistema. Diseñé la base de datos y programé el cliente; el servidor Spring Boot fue desarrollado principalmente por mi compañera.'
     },
     aclaracion: 'El alcance documentado corresponde al desarrollo de la solución; no se atribuyen resultados comerciales ni métricas de uso sin datos verificados.',
     enlaces: [
@@ -91,7 +89,7 @@ export default function CasoTecnico({ proyectoId, onClose }) {
       }
       if (event.key !== 'Tab' || !panelRef.current) return
 
-      const focusable = [...panelRef.current.querySelectorAll('button:not([disabled]), a[href]')]
+      const focusable = [...panelRef.current.querySelectorAll('button:not([disabled]), a[href], [tabindex="0"]')]
       if (!focusable.length) return
       if (event.shiftKey && (document.activeElement === focusable[0] || document.activeElement === panelRef.current)) {
         event.preventDefault()
@@ -136,7 +134,7 @@ export default function CasoTecnico({ proyectoId, onClose }) {
             <i className="fa-solid fa-xmark" aria-hidden="true"></i>
           </button>
         </header>
-        <div className="project-case-body">
+        <div className="project-case-body" role="region" aria-label="Contenido del caso técnico" tabIndex={0}>
           <p id="project-case-intro" className="project-case-intro">{caso.introduccion}</p>
           <div className="project-case-points">
             {caso.puntos.map((punto, index) => (
@@ -153,10 +151,12 @@ export default function CasoTecnico({ proyectoId, onClose }) {
                 <h3>{caso.evidencia.titulo}</h3>
                 <p>{caso.evidencia.detalle}</p>
               </div>
-              <a href={caso.evidencia.enlace} target="_blank" rel="noopener noreferrer">
-                {caso.evidencia.textoEnlace}
-                <i className="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
-              </a>
+              {caso.evidencia.enlace && (
+                <a href={caso.evidencia.enlace} target="_blank" rel="noopener noreferrer">
+                  {caso.evidencia.textoEnlace}
+                  <i className="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                </a>
+              )}
             </div>
           )}
           <p className="project-case-disclaimer">{caso.aclaracion}</p>
