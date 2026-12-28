@@ -1,4 +1,5 @@
 import Imagen from '../../public/avatar.jpg'
+import { getCvPath } from '../utils/downloadCV'
 
 export default function Inicio({ onOpenCV }) {
   return (
@@ -32,6 +33,11 @@ export default function Inicio({ onOpenCV }) {
               </button>
               <a href="#contacto" className="btn btn-outline-primary rounded-pill px-4">Contactar</a>
             </div>
+            <p className="mt-3 mb-0">
+              <a href={getCvPath('frontend')} target="_blank" rel="noopener noreferrer" className="link-light text-decoration-underline">
+                Abrir CV Frontend directamente (PDF)
+              </a>
+            </p>
           </div>
           <div className="col-lg-5 text-center position-relative order-1 order-lg-2 inicio-portrait">
             <div className="inicio-glow" aria-hidden="true" />

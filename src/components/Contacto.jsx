@@ -246,7 +246,7 @@ export default function Contacto({ onOpenCV }) {
                 <a href="https://github.com/MelgarejoMaycol" aria-label="Perfil de GitHub" target="_blank" rel="noopener noreferrer" className="btn btn-outline-primary rounded-circle p-2" style={{ width: '45px', height: '45px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <i className="fab fa-github"></i>
                 </a>
-                <a href="https://www.linkedin.com/in/maycol-melgarejo-a59bb9322" aria-label="Perfil de LinkedIn" target="_blank" rel="noopener noreferrer" className="btn btn-outline-primary rounded-circle p-2" style={{ width: '45px', height: '45px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <a href="https://www.linkedin.com/in/maycolmelgarejo/" aria-label="Perfil de LinkedIn" target="_blank" rel="noopener noreferrer" className="btn btn-outline-primary rounded-circle p-2" style={{ width: '45px', height: '45px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <i className="fab fa-linkedin"></i>
                 </a>
               </div>

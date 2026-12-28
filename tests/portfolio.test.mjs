@@ -158,7 +158,9 @@ test('los casos explican aportes, problemas y decisiones concretas', () => {
 test('el contacto da prioridad a GitHub y LinkedIn', () => {
   const contacto = readFileSync(resolve(process.cwd(), 'src/components/Contacto.jsx'), 'utf8')
   assert.ok(contacto.includes('github.com/MelgarejoMaycol'))
-  assert.ok(contacto.includes('linkedin.com/in/maycol-melgarejo'))
+  assert.ok(contacto.includes('https://www.linkedin.com/in/maycolmelgarejo/'))
+  const sobre = readFileSync(resolve(process.cwd(), 'src/components/SobreMi.jsx'), 'utf8')
+  assert.ok(sobre.includes('https://www.linkedin.com/in/maycolmelgarejo/'))
   assert.ok(!contacto.includes('instagram.com/'))
 })
 
@@ -307,4 +309,11 @@ test('TrackFile no ofrece acceso al repositorio desde el portafolio ni desde la 
     assert.doesNotMatch(contenido, /github\.com\/MelgarejoMaycol\/(?:trackfile|backtrackfile)\b/i)
   }
   assert.ok(catalogo.includes("linkCodigo: 'https://github.com/MelgarejoMaycol/Recetas-TS'"))
+})
+
+
+test('Inicio ofrece acceso directo al PDF Frontend sin perder el selector de CV', () => {
+  const inicio = readFileSync(resolve('src/components/Inicio.jsx'), 'utf8')
+  assert.ok(inicio.includes("href={getCvPath('frontend')}"))
+  assert.ok(inicio.includes('onClick={onOpenCV}'))
 })

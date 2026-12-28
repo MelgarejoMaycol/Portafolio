@@ -80,7 +80,7 @@ export default function SobreMi({ onOpenCV }) {
                 <a href="https://github.com/MelgarejoMaycol" target="_blank" rel="noopener noreferrer" aria-label="Visitar mi GitHub">
                   <i className="fa-brands fa-github" aria-hidden="true"></i> GitHub
                 </a>
-                <a href="https://www.linkedin.com/in/maycol-melgarejo-a59bb9322" target="_blank" rel="noopener noreferrer" aria-label="Visitar mi LinkedIn">
+                <a href="https://www.linkedin.com/in/maycolmelgarejo/" target="_blank" rel="noopener noreferrer" aria-label="Visitar mi LinkedIn">
                   <i className="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn
                 </a>
               </div>

@@ -58,7 +58,7 @@ npm run dev
 
 ## Contacto
 
-- [LinkedIn](https://www.linkedin.com/in/maycol-melgarejo-a59bb9322/)
+- [LinkedIn](https://www.linkedin.com/in/maycolmelgarejo/)
 - [GitHub](https://github.com/MelgarejoMaycol)
 - [Correo](mailto:mfmelgarejo04@gmail.com)
 
