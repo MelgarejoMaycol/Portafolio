@@ -70,7 +70,7 @@ export default function Encabezado({ onOpenCV }) {
         
         // Luego hace scroll con delay para que el menú se recoja primero
         setTimeout(() => {
-          const isMobile = window.innerWidth < 992
+          const isMobile = window.innerWidth < 1200
           const offset = isMobile ? -140 : -40
           
           const elementPosition = element.getBoundingClientRect().top + window.scrollY
@@ -90,7 +90,7 @@ export default function Encabezado({ onOpenCV }) {
   };
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark py-3">
+    <nav className="navbar navbar-expand-xl navbar-dark py-3">
       <div className="container-fluid px-0">
         {/* Nombre a la izquierda */}
         <span className="navbar-brand fw-bold fs-5 flex-shrink-0 m-0">Maycol Melgarejo</span>
@@ -110,32 +110,32 @@ export default function Encabezado({ onOpenCV }) {
 
         {/* Menú colapsable */}
         <div className="collapse navbar-collapse" id="navbarNav">
-          <ul className="navbar-nav d-flex flex-column flex-lg-row gap-3 m-0 w-100 justify-content-center">
-            <li className="nav-item text-center text-lg-start">
+          <ul className="navbar-nav d-flex flex-column flex-xl-row gap-3 m-0 w-100 justify-content-center">
+            <li className="nav-item text-center text-xl-start">
               <a className={`nav-link ${activeSection === 'inicio' ? 'active' : ''}`} href="#inicio" onClick={(e) => handleNavLinkClick(e, 'inicio')}>Inicio</a>
             </li>
-            <li className="nav-item text-center text-lg-start">
+            <li className="nav-item text-center text-xl-start">
               <a className={`nav-link ${activeSection === 'experiencia' ? 'active' : ''}`} href="#experiencia" onClick={(e) => handleNavLinkClick(e, 'experiencia')}>Experiencia</a>
             </li>
-            <li className="nav-item text-center text-lg-start">
+            <li className="nav-item text-center text-xl-start">
               <a className={`nav-link ${activeSection === 'proyectos' ? 'active' : ''}`} href="#proyectos" onClick={(e) => handleNavLinkClick(e, 'proyectos')}>Proyectos</a>
             </li>
-            <li className="nav-item text-center text-lg-start">
+            <li className="nav-item text-center text-xl-start">
               <a className={`nav-link ${activeSection === 'sobre' ? 'active' : ''}`} href="#sobre" onClick={(e) => handleNavLinkClick(e, 'sobre')}>Sobre mí</a>
             </li>
-            <li className="nav-item text-center text-lg-start">
+            <li className="nav-item text-center text-xl-start">
               <a className={`nav-link ${activeSection === 'herramientas' ? 'active' : ''}`} href="#herramientas" onClick={(e) => handleNavLinkClick(e, 'herramientas')}>Herramientas</a>
             </li>
-            <li className="nav-item text-center text-lg-start">
+            <li className="nav-item text-center text-xl-start">
               <a className={`nav-link ${activeSection === 'contacto' ? 'active' : ''}`} href="#contacto" onClick={(e) => handleNavLinkClick(e, 'contacto')}>Contáctame</a>
             </li>
-            <li className="nav-item text-center text-lg-start">
+            <li className="nav-item text-center text-xl-start">
               <a className={`nav-link ${activeSection === 'certificaciones' ? 'active' : ''}`} href="#certificaciones" onClick={(e) => handleNavLinkClick(e, 'certificaciones')}>Certificaciones</a>
             </li>
           </ul>
 
           {/* Botón CV para móvil */}
-          <div className="d-lg-none w-100 d-flex justify-content-center mt-3">
+          <div className="d-xl-none w-100 d-flex justify-content-center mt-3">
             <button
               type="button"
               className="btn btn-primary px-4 fw-bold"
@@ -155,7 +155,7 @@ export default function Encabezado({ onOpenCV }) {
           type="button"
           onClick={onOpenCV}
           aria-label="Ver hojas de vida"
-          className="btn btn-primary px-5 d-flex align-items-center justify-content-center rounded-pill fw-bold d-none d-lg-flex me-5"
+          className="btn btn-primary px-5 d-flex align-items-center justify-content-center rounded-pill fw-bold d-none d-xl-flex me-5"
         >
           CV
         </button>
